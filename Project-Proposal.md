@@ -11,6 +11,8 @@ The goal of this project is to design and implement a scheduler for RNN training
 ## The Challenge 
 As mentioned before, there's little study on implementation of efficient computation for RNN learning algorithms across GPU's. The field is not well-explored and there's no well-defined solution to this problem. 
 
+
+
 THE CHALLENGE. Describe why the problem is challenging. What aspects of the problem might make it difficult to parallelize? In other words, what to you hope to learn by doing the project?
 
 Describe the workload: what are the dependencies, what are its memory access characteristics? (is there locality? is there a high communication to computation ratio?), is there divergent execution?
@@ -30,4 +32,7 @@ Systems project proposals should describe what the system will be capable of and
 The core engine of mxnet is primarily written in C++, and it uses Python to interact with end user to define machine learning policies. We'll implement the module in both languages. 
 
 ## Schedule
+* Week 1: project proposal, background study, reviewing existing codebase 
+* Week 2: basic performance benchmark 
+* Week 3: 
 SCHEDULE. Produce a schedule for your project. Your schedule should have at least one item to do per week. List what you plan to get done each week from now until the parallelism competition in order to meet your project goals. Keep in mind that due to other classes, you'll have more time to work some weeks than others (work that into the schedule). You will need to re-evaluate your progress at the end of each week and update this schedule accordingly. Note the intermediate checkpoint deadline is April 16th. In your schedule we encourage you to be precise as precise as possible. It's often helpful to work backward in time from your deliverables and goals, writing down all the little things you'll need to do (establish the dependencies!).
