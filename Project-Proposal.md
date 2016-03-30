@@ -17,6 +17,11 @@ THE CHALLENGE. Describe why the problem is challenging. What aspects of the prob
 
 Describe the workload: what are the dependencies, what are its memory access characteristics? (is there locality? is there a high communication to computation ratio?), is there divergent execution?
 Describe constraints: What are the properties of the system that make mapping the workload to it challenging?
+
+##Resources
+
+We need multi-GPU compute resource to evaluate the efficiency of our implementation. 
+
 RESOURCES. Describe the resources (type of computers, starter code, etc.) you will use. What code base will you start from? Are you starting from scratch or using an existing piece of code? Is there a book or paper that you are using as a reference (if so, provide a citation)? Are there any other resources you need, but haven't figured out how to obtain yet? Could you benefit from access to any special machines?
 
 ## GOALS AND DELIVERABLES. Describe the deliverables or goals of your project.
