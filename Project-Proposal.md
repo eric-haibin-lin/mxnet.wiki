@@ -9,6 +9,7 @@ RNN with LSTM cells is widely used in real world applications such as machine tr
 The goal of this project is to design and implement a scheduler for RNN training which achieves balanced workload assignment on multiple GPU's and exploit the parallelism. One way is to assign inputs of similar training efforts into the same bucket during scheduling and train them simultaneously. 
 
 ## The Challenge 
+As mentioned before, there's little study on implementation of efficient computation for RNN learning algorithms across GPU's. The field is not well-explored and there's no well-defined solution to this problem. 
 
 THE CHALLENGE. Describe why the problem is challenging. What aspects of the problem might make it difficult to parallelize? In other words, what to you hope to learn by doing the project?
 
