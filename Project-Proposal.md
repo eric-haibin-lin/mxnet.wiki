@@ -1,7 +1,7 @@
 # Performance Optimization of Recurrent Neural Network Training on GPU 
 
 ## Summary 
-The project aims at optimizing the recurrent neural network(RNN) training algorithm in [mxnet](https://github.com/dmlc/mxnet) distributed deep learning framework. Specifically, we plan to improve it by efficiently scheduling and parallelizing the RNN learning algorithm across multiple GPU's. 
+The project aims at optimizing the recurrent neural network(RNN) training algorithm in [mxnet](https://github.com/dmlc/mxnet)<sup>[2]</sup> distributed deep learning framework. Specifically, we plan to improve it by efficiently scheduling and parallelizing the RNN learning algorithm across multiple GPU's. 
 
 ## Background
 RNN with LSTM cells is widely used in the real world, and proved quite successful on applications such as automatic speech recognition and machine translation<sup>[3][4]</sup>. Despite its importance, there's little in-depth study on design and implementation of parallel systems which efficiently run the RNN learning algorithm. Parallelization of the training algorithms for RNNs are extremely challenging due to its internal training dependencies between every two neighbour time frame. 
@@ -57,6 +57,8 @@ Week1:
 
 ## References
 [1] Hwang, K., & Sung, W. (2015, April). Single stream parallelization of generalized LSTM-like RNNs on a GPU. In Acoustics, Speech and Signal Processing (ICASSP), _2015 IEEE International Conference_ on (pp. 1047-1051). IEEE.
+
+[2] Chen, T., Li, M., Li, Y., Lin, M., Wang, N., Wang, M., ... & Zhang, Z. (2015). MXNet: A Flexible and Efficient Machine Learning Library for Heterogeneous Distributed Systems. _arXiv preprint arXiv_:1512.01274.
 
 [3] Mikolov, T., Chen, K., Corrado, G., & Dean, J. (2013). Efficient estimation of word representations in vector space. arXiv preprint _arXiv:1301.3781._
 
