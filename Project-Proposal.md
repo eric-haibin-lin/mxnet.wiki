@@ -34,7 +34,7 @@ to avoid training with small RNN's. The workload of bunched RNN depends on numbe
 ## The Challenge 
 Several challenges lie in this project:
 
-1.    Implementing training of LSTM includes dealing with various training workload dynamically, which requires a thorough understanding of GPU/CPU/cluster parallel model. We need to identify and evaluate different implementation in terms of computation and communication during distributed training. The workload also depends on other variables such as training batch size. 
+1.    Implementing training of LSTM includes dealing with various training dynamic workload, which requires a thorough understanding of GPU/CPU/cluster parallel model. In the setting of distributed machine learning system, We need to identify and evaluate different implementation in terms of computation and communication during distributed training. The performance also depends on other training parameter such as training batch size. 
 1.    This project is targeted at optimizing training for RNN in mxnet. In that case, we want to find a fast, scalable and platform independent solution. (Hence dynamic scheduling is desirable)
 1.    Although some research works have reported 10x to 27x speedup in some NLP tasks, LSTM network training optimization is hard and still an on-going research field. 
 1.    The bunched approach requires modification of the structure of the RNN as well as the learning algorithm. The implementation may be non-trivial on mxnet. 
