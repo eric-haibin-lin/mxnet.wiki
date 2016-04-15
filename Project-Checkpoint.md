@@ -51,3 +51,10 @@ As you can see, the output `h_t` is also the input. Thinking about a sequence of
 
 ![An unrolled RNN](http://colah.github.io/posts/2015-08-Understanding-LSTMs/img/RNN-unrolled.png)
 
+The length of sequence of lstm unrolled is the length of input sequence. If we have such input sentence(word sequence):
+> 1. Although preliminary findings were reported more than a year ago the latest results appear in today's new England journal of medicine a forum likely to bring new attention to the problem.
+
+> 2. There is no asbestos in our products now.
+
+Then the unrolled lstms for the 2 sentences are of different length. However, in the training process, we cannot train for one sentence after another. In that case, it might be longer than your Ph.D to finish training.
+
