@@ -35,7 +35,7 @@ Auto gen with batch size 128
 
 # What is XXX section
 -------------------------
-After reading the previous 2 sections, you must have not understand any of it. Because it is just too hard explain what we have done and GPU-based speedup terms within in short paragraph. In this section we will focus on explaining some terms of it.
+After reading the previous 2 sections, you must have not understand lots of it. Because it is just too hard explain what we have done and GPU-based speedup terms within in short paragraph. In this section we will focus on explaining some terms of it.
 
 ## What is LSTM
 ==========================
@@ -43,11 +43,11 @@ Christopher Olah has a [great blog post](http://colah.github.io/posts/2015-08-Un
 
 ## What is problem we are attacking
 ==========================
+We are attacking GPU training speedup for Recurrent Neural Network(RNN) model. RNNs are networks with loops in them, allowing information to persist.
 
+![Recurrent Neural Networks have loops.](http://colah.github.io/posts/2015-08-Understanding-LSTMs/img/RNN-rolled.png)
 
+As you can see, the output `h_t` is also the input. Thinking about a sequence of input `x_1,...,x_t`, the model needs to be unrolled.
 
-- Describe how you are doing with respect to the goals and deliverables stated in your proposal. Do you still believe you will be able to produce all your deliverables? If not, why? What about the "nice to haves"? In your checkpoint writeup we want a new list of goals that you plan to hit for the Parallelism competition.
-- What do you plan to show at the parallelism competition? Will it be a demo? Will it be a graph?
-- Do you have preliminary results at this time? If so, it would be great to included them in your checkpoint write-up.
-- List the issues that concern you the most. Are there any remaining unknowns (things you simply don't know how to solve, or resource you don't know how to get) or is it just a matter of coding and doing the work? If you do not wish to put this information on a public web site you are welcome to email the staff directly.
-[Optionally] schedule a meeting with the course staff to discuss progress
+![An unrolled RNN](http://colah.github.io/posts/2015-08-Understanding-LSTMs/img/RNN-unrolled.png)
+
