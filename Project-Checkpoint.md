@@ -11,10 +11,37 @@ In the past 2 weeks, we have implemented a general bucket-based training schedul
 
 We have also gone through the model parallel based mxnet framework and plan to write a optimized data loader for it.
 
+# Results
+--------------------------
+
+Auto gen with batch size 32 
+
+| Bucket | Batch size | 1 GPU (mins) |  2 GPU (mins) | 3 GPU (mins) | 4 GPU (mins)
+| --- | --- | --- | --- | --- | --- | 
+| no bucket | 32 | 124 | 132 | 152 | Hang
+| 10, 20, 30, 40, 50, 60 | 32 | 45 | 54 | 62 | Hang
+| auto gen | 32 | 34 | 45 | 51 | 62 
+
+
+Auto gen with batch size 128
+
+| Bucket | Batch size | 1 GPU (mins) |  2 GPU (mins) | 3 GPU (mins) | 4 GPU (mins)
+| --- | --- | --- | --- | --- | --- | 
+| no bucket | 128 | 91 | 58 | 63 | 68
+| 10, 20, 30, 40, 50, 60 | 128 | 27 | 21 | 19 | 26 
+| auto gen |128 | 20 (1.35x) | 16(1.31x) | 18(1.05x) | 20(1.3x) 
+
+
+![](https://cloud.githubusercontent.com/assets/5545640/14548692/56003346-0287-11e6-859e-8e15c4f8f458.png)
+![](https://cloud.githubusercontent.com/assets/5545640/14548483/2677ce06-0285-11e6-8cfe-24a16465119e.png)
+![](https://cloud.githubusercontent.com/assets/5545640/14548485/29a94b90-0285-11e6-8364-b8f814ca043d.png)
+
+In a word, we achieved everything on the schedule. 
+
 
 # What is XXX section
 -------------------------
-After reading the previous section, you must have not understand anything of it. Because it is just too hard explain what we have done and GPU-based speedup terms within 2 paragraphs.
+After reading the previous 2 sections, you must have not understand any of it. Because it is just too hard explain what we have done and GPU-based speedup terms within in short paragraph. In this section we will focus on explaining some terms of it.
 
 
 
