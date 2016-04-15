@@ -2,6 +2,23 @@ The checkpoint exists is to give you a deadline approximately halfway through th
 
 - Make sure your project schedule on your main project page is up to date with work completed so far, and well as with a revised plan of work for the coming weeks. As by this time you should have a good understanding of what is required to complete your project, I want to see a very detailed schedule for the coming weeks. I suggest breaking time down into half-week increments. Each increment should have at least one task, and for each task put a person's name on it.
 - One to two paragraphs, summarize the work that you have completed so far. (This should be easy if you have been maintaining this information on your project page.)
+
+
+# What we've achieved so far
+----------------------------
+
+In the past 2 weeks, we have implemented a general bucket-based training scheduler for PennTreeBank model based on mxnet framework. With this training scheduler, we have achieved 1.3x speedup on a dataset of approximately 1 million words. Furthermore, our bucket-based approach is designed for general purpose and can be applied to other training task easily. Right now we are actively working with author of mxnet to integrate out approach into mxnet framework. In the coming weeks, if possible, we will test our approach's speed up in a English-German translation task in a distributed training situation.
+
+We have also gone through the model parallel based mxnet framework and plan to write a optimized data loader for it.
+
+
+# What is XXX section
+-------------------------
+After reading the previous section, you must have not understand anything of it. Because it is just too hard explain what we have done and GPU-based speedup terms within 2 paragraphs.
+
+
+
+
 - Describe how you are doing with respect to the goals and deliverables stated in your proposal. Do you still believe you will be able to produce all your deliverables? If not, why? What about the "nice to haves"? In your checkpoint writeup we want a new list of goals that you plan to hit for the Parallelism competition.
 - What do you plan to show at the parallelism competition? Will it be a demo? Will it be a graph?
 - Do you have preliminary results at this time? If so, it would be great to included them in your checkpoint write-up.
