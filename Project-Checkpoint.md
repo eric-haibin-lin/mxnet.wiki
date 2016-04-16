@@ -56,5 +56,7 @@ The length of sequence of lstm unrolled is the length of input sequence. If we h
 
 > 2. There is no asbestos in our products now.
 
-Then the unrolled lstms for the 2 sentences are of different length. However, in the training process, we cannot train for one sentence after another. In that case, it might be longer than your Ph.D to finish training.
+Then the unrolled lstms for the 2 sentences are of different length. The variance of unrolled sequence does no harm in a single thread sequential scenario. However, in the training process, we cannot train for one sentence after another. In that case, it might be longer than your Ph.D to finish training. Thus, we need to train sentences in parallel.
+
+***Here comes the problem.*** Variance of sentence length means variance of training workload within a mini-batch(usually we train 32-100 data at a time as a mini-batch). However, it is too much a waste of memory and time to unroll several lstm model for a mini-batch. In practice, machine learning framework will pad non-information words at the end of short sentences to make all the sentences the same length.  
 
