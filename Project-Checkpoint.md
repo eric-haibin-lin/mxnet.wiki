@@ -32,8 +32,12 @@ Auto gen with batch size 128
 The figure above shows the speedup of no-bucketing, default-bucketing and auto bucketing in 1 to 4 gpu situations. Our methods gets the highest results.
 
 ![](https://cloud.githubusercontent.com/assets/5545640/14548483/2677ce06-0285-11e6-8cfe-24a16465119e.png)
+
+The figure above shows the training time of three methods when using mini-batch of size 32. We can see our method outperform the benchmark. One thing to notice is that when batch size is small, the computation intensity is low. More portion of time is spent on communication between GPUs. Thus, the time goes up with GPU number.
+
 ![](https://cloud.githubusercontent.com/assets/5545640/14548485/29a94b90-0285-11e6-8364-b8f814ca043d.png)
 
+The figure above shows the training time of three methods when using mini-batch of size 128. We can see our method outperform the benchmark.
 
 
 # What is XXX section
