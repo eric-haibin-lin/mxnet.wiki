@@ -39,13 +39,14 @@ The approach we take to solve this problem is called bucketing. The basic idea i
 
 <img width="585" alt="screen shot 2016-04-18 at 1 55 03 pm" src="https://cloud.githubusercontent.com/assets/5545640/14614035/4525f4fa-056d-11e6-97ba-cdf8c448edc2.png">
 
-With the bucketing idea in mind, we further illustrate two ways to train LSTM models in parallel: **data parallelism** and **model parallelism**.  
+With the bucketing idea in mind, we further illustrate two ways to train LSTM models in parallel: **data parallelism** and **model parallelism**. Bucketing will help speedup them both. 
 
 # DATA PARALLELISM WITH BUCKETING
-Todo: explain what's data parallelism is here before explaining the result. 
+One way to parallel rnn training is using data parallelism. The primitive of parallel is data. In our case, the primitive we divide workload on is sentence. The figure below shows how training a small batch of 2 sentences is assigned to 2 GPUs. Each GPU will be responsible for forwarding the embedded vector. Then they will combine the loss and backpropagate gradiants.
 
 <img width="692" alt="screen shot 2016-04-18 at 2 20 36 pm" src="https://cloud.githubusercontent.com/assets/5545640/14614823/dae08aa2-0570-11e6-9f1d-71f8e7e0ecde.png">
 
+In order to get better performance, it is ideal that GPUs will not idle for a long time waiting for others to complete their works. Thus, aligned data with similar length can help speeding up the training. Our approach will select `batch_size` number of sentences with same or similar length to form them as a batch. So that we can get the best performance for training.
 
 # MODEL PARALLELISM WITH BUCKETING
 
