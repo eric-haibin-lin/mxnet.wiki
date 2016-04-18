@@ -66,18 +66,6 @@ The core engine of mxnet is primarily written in C++, and it uses Python to inte
 * Week 3-4: Complete the bucket based approach and get performance compare.
 * Week 5-6: Write the bunch based approach and get performance compare.
 
----------------------
-Some sub-schedules for each week:
-
-Week1:
-
-1. Read the introduction of mxnet (done)
-2. Read the bucketing problem of mxnet(done)
-3. Clone and install mxnet.( done)
-4. Ask Mu for machine to run mxnet. (done)
-5. Read 2 papers/articles/blogs on similar problems. (done)
-6. Come up with a solution, the most naive one will do. (done)
-
 ## References
 [2] Chen, T., Li, M., Li, Y., Lin, M., Wang, N., Wang, M., ... & Zhang, Z. (2015). MXNet: A Flexible and Efficient Machine Learning Library for Heterogeneous Distributed Systems. _arXiv preprint arXiv_:1512.01274.
 
