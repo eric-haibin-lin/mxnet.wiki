@@ -39,13 +39,13 @@ The approach we take to solve this problem is called bucketing. The basic idea i
 
 With the bucketing idea in mind, we further illustrate two ways to train LSTM models in parallel: **data parallelism** and **model parallelism**.  
 
-# Data Parallelism with Bucketing
+# DATA PARALLELISM WITH BUCKETING
 Todo: explain what's data parallelism is here before explaining the result. 
 
 <img width="623" alt="screen shot 2016-04-17 at 11 56 05 pm" src="https://cloud.githubusercontent.com/assets/5545640/14593397/fb765414-04f7-11e6-84a5-f28fcd0a1a23.png">
 
 
-## Model Parallelism
+## MODEL PARALLELISM WITH BUCKETING
 
 <img width="281" alt="screen shot 2016-04-17 at 11 56 31 pm" src="https://cloud.githubusercontent.com/assets/5545640/14593403/08074a80-04f8-11e6-9c3b-e574e830912c.png">
 
