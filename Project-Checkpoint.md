@@ -42,17 +42,15 @@ With the bucketing idea in mind, we further illustrate two ways to train LSTM mo
 # DATA PARALLELISM WITH BUCKETING
 Todo: explain what's data parallelism is here before explaining the result. 
 
-<img width="623" alt="screen shot 2016-04-17 at 11 56 05 pm" src="https://cloud.githubusercontent.com/assets/5545640/14593397/fb765414-04f7-11e6-84a5-f28fcd0a1a23.png">
+<img width="692" alt="screen shot 2016-04-18 at 2 20 36 pm" src="https://cloud.githubusercontent.com/assets/5545640/14614823/dae08aa2-0570-11e6-9f1d-71f8e7e0ecde.png">
 
 
-## MODEL PARALLELISM WITH BUCKETING
+# MODEL PARALLELISM WITH BUCKETING
 
-<img width="281" alt="screen shot 2016-04-17 at 11 56 31 pm" src="https://cloud.githubusercontent.com/assets/5545640/14593403/08074a80-04f8-11e6-9c3b-e574e830912c.png">
-
-# APPENDIX 
+<img width="478" alt="screen shot 2016-04-18 at 2 20 59 pm" src="https://cloud.githubusercontent.com/assets/5545640/14614824/daead5de-0570-11e6-81fa-2c06b9b7b978.png">
 
 
-# Results
+# PRELIMINARY RESULTS
 
 <img width="524" alt="screen shot 2016-04-14 at 11 02 39 pm" src="https://cloud.githubusercontent.com/assets/5545640/14548692/56003346-0287-11e6-859e-8e15c4f8f458.png">
 
@@ -67,6 +65,7 @@ The figure above shows the training time of three methods when using mini-batch 
 
 The figure above shows the training time of three methods when using mini-batch of size 128. We can see our method outperform the benchmark.
 
+# APPENDIX 
 
 ## What is LSTM
 Christopher Olah has a [great blog post](http://colah.github.io/posts/2015-08-Understanding-LSTMs/) about LSTM with beautiful and clear illustrations. So we will not repeat the definition and explanation of what an LSTM cell is here. 
