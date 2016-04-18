@@ -61,13 +61,9 @@ We trained a LSTM-RNN language model with 200 hidden units, 2 LSTM layers, 200 e
 
 <img width="897" alt="screen shot 2016-04-18 at 6 41 38 pm" src="https://cloud.githubusercontent.com/assets/5545640/14622720/0f960e9c-059a-11e6-95c6-6df277d5582f.png">
 
+We notice that the trends are different in the two figures. When the batch size is set to 32, arithmetic intensity of training per batch is lower than when batch size is set to 128 since there's less data to process per batch. The fact that training takes long with larger number of GPU's is caused by the cost of communication between GPU's. Each of the GPU's has to access and update the same shared model parameters after each iteration, and more GPU's lead to more contention on the shared resource. Also, there's fixed cost when setting up training model for each GPU (e.g. data & parameter movement). These factors explain why the training speed is not as good when batch size is small. When the batch size is increased to 128, however, training time drops as the number of GPU's increases because the computation intensity is higher. 
 
-The figure above shows the training time of three methods when using mini-batch of size 32. We can see our method outperform the benchmark. One thing to notice is that when batch size is small, the computation intensity is low. More portion of time is spent on communication between GPUs. Thus, the time goes up with GPU number.
-
-The figure above shows the training time of three methods when using mini-batch of size 128. We can see our method outperform the benchmark.
-
-
-
+On the other hand, we measured the training time with different strategies: (1) no bucketing, (2) static default bucketing, (3) auto generated bucketing based on dataset distribution. The figure above shows that method (2) and (3) outperform the baseline (1). Method (2) creates a default bucket setting of range [0-10, 10-20, 20-30, 30-40, 40-50, 50-60+], which is reasonable to the PTB dataset. The result shows that even a default static bucketing setting benefits the training speed to around 3x since lots of padding and wasted computation are avoided. Method (3) generates more fine-grained bucketing according to dataset and achieved even more speed up compared to method (2). 
 
 <img width="524" alt="screen shot 2016-04-14 at 11 02 39 pm" src="https://cloud.githubusercontent.com/assets/5545640/14548692/56003346-0287-11e6-859e-8e15c4f8f458.png">
 
