@@ -57,16 +57,16 @@ In order to get better performance, it is ideal that GPUs will not idle for a lo
 
 We used a multi-GPU-socket machine with 4 GeForce GTX 750 Ti GPU's installed. Each GPU has 2GB memory capacity. 
 
-First of all, we examine 
+We trained a LSTM-RNN language model with 200 hidden units, 2 LSTM layers, 200 embedding units with 25 epochs on Penn Tree Bank dataset(approx. 1 million words), the figures below is the training time w.r.t different number of GPU's. The left one is experimented with batch size 32, and the right one with batch size 128.  
 
-<img width="400" alt="screen shot 2016-04-14 at 11 02 39 pm" src="https://cloud.githubusercontent.com/assets/5545640/14548483/2677ce06-0285-11e6-8cfe-24a16465119e.png">
+<img width="400" alt="screen shot 2016-04-14 at 11 02 39 pm" src="https://cloud.githubusercontent.com/assets/5545640/14548483/2677ce06-0285-11e6-8cfe-24a16465119e.png" style="float: left;">
 <img width="400" alt="screen shot 2016-04-14 at 11 02 39 pm" src="https://cloud.githubusercontent.com/assets/5545640/14550256/1f01d45e-0295-11e6-8f39-65a3971b22d5.png">
 
 
+The figure above shows the training time of three methods when using mini-batch of size 32. We can see our method outperform the benchmark. One thing to notice is that when batch size is small, the computation intensity is low. More portion of time is spent on communication between GPUs. Thus, the time goes up with GPU number.
+
 The figure above shows the training time of three methods when using mini-batch of size 128. We can see our method outperform the benchmark.
 
-
-The figure above shows the training time of three methods when using mini-batch of size 32. We can see our method outperform the benchmark. One thing to notice is that when batch size is small, the computation intensity is low. More portion of time is spent on communication between GPUs. Thus, the time goes up with GPU number.
 
 
 
