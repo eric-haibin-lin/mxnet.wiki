@@ -1,63 +1,21 @@
-# What we've achieved so far
-----------------------------
+# CURRENT STATE OF THE PROJECT  
 
-In the past 2 weeks, we have implemented a general bucket-based training scheduler for PennTreeBank model based on mxnet framework. With this training scheduler, we have achieved 1.3x speedup on a dataset of approximately 1 million words. Furthermore, our bucket-based approach is designed for general purpose and can be applied to other training task easily. Right now we are actively working with author of mxnet to integrate out approach into mxnet framework. In the coming weeks, if possible, we will test our approach's speed up in a English-German translation task in a distributed training situation.
+In the past 2 weeks, we have implemented a general bucket-based training scheduler for PennTreeBank model based on mxnet framework. With this training scheduler, we have achieved 3.5x speedup compared to training without bucketing, and 1.3x speedup compared to training with static bucketing, on a dataset of approximately 1 million words. Furthermore, our bucket-based approach is designed for general purpose and can be applied to other training task easily. Right now we are actively working with author of mxnet to integrate out approach into mxnet framework. We've done intensive work in analysing and improving the performance of **data parallelism with bucketing on multiple GPU's in single machine**. In the coming weeks, we're looking into **model parallelism with bucketing over multiple GPU on single machine** and if time allows, test our approach's speed up with a more complicated LSTM task (English-German translation) in a **distributed training on multiple machines** with much larger dataset.
 
-We have also gone through the model parallel based mxnet framework and plan to write a optimized data loader for it.
-
-## Progress so far
+## Project Schedule Review
 * Week 1: project proposal, background study, reviewing existing codebase (done)
 * Week 2: basic performance benchmark (done)
 * Week 3-4: Apply the bucket based approach to data parallelism training and benchmark performance (done) 
-* <del>Week 5-6: Write the bunch based approach and get performance compare.</del> 
-*  **Week 5-6: Apply the bucket based approach to model parallelism and benchmark performance** (changed plan)
+* <del>Week 5-6: Write the slicing bunch based approach and get performance compare.</del> 
+*  **Week 4-5: Apply the bucket based approach to model parallelism and benchmark performance** (new plan)
+*  **Week 5-6: Evaluate the bucket based approach in distributed machine learning task** (new plan)
 
-# Results
---------------------------
-In a word, we achieved everything on the schedule. 
-
-Auto gen with batch size 32 
-
-| Bucket | Batch size | 1 GPU (mins) |  2 GPU (mins) | 3 GPU (mins) | 4 GPU (mins)
-| --- | --- | --- | --- | --- | --- | 
-| no bucket | 32 | 124 | 132 | 152 | Hang
-| 10, 20, 30, 40, 50, 60 | 32 | 45 | 54 | 62 | Hang
-| auto gen | 32 | 34 | 45 | 51 | 62 
+In a word, we achieved what we planned on the schedule. 
 
 
-Auto gen with batch size 128
-
-| Bucket | Batch size | 1 GPU (mins) |  2 GPU (mins) | 3 GPU (mins) | 4 GPU (mins)
-| --- | --- | --- | --- | --- | --- | 
-| no bucket | 128 | 91 | 58 | 63 | 68
-| 10, 20, 30, 40, 50, 60 | 128 | 27 | 21 | 19 | 26 
-| auto gen |128 | 20 (1.35x) | 16(1.31x) | 18(1.05x) | 20(1.3x) 
-
-
-![](https://cloud.githubusercontent.com/assets/5545640/14548692/56003346-0287-11e6-859e-8e15c4f8f458.png)
-
-The figure above shows the speedup of no-bucketing, default-bucketing and auto bucketing in 1 to 4 gpu situations. Our methods gets the highest results.
-
-![](https://cloud.githubusercontent.com/assets/5545640/14548483/2677ce06-0285-11e6-8cfe-24a16465119e.png)
-
-The figure above shows the training time of three methods when using mini-batch of size 32. We can see our method outperform the benchmark. One thing to notice is that when batch size is small, the computation intensity is low. More portion of time is spent on communication between GPUs. Thus, the time goes up with GPU number.
-
-![](https://cloud.githubusercontent.com/assets/5545640/14548485/29a94b90-0285-11e6-8364-b8f814ca043d.png)
-
-The figure above shows the training time of three methods when using mini-batch of size 128. We can see our method outperform the benchmark.
-
-
-# What is XXX section
--------------------------
-After reading the previous 2 sections, you must have not understand lots of it. Because it is just too hard explain what we have done and GPU-based speedup terms within in short paragraph. In this section we will focus on explaining some terms of it.
-
-## What is LSTM
+# THE PROBLEM WE'RE SOLVING
 ==========================
-Christopher Olah has a [great blog post](http://colah.github.io/posts/2015-08-Understanding-LSTMs/) about LSTM with beautiful and clear illustrations. So we will not repeat the definition and explanation of what an LSTM cell is here. 
-
-## What is problem we are attacking
-==========================
-We are attacking GPU training speedup for Recurrent Neural Network(RNN) model. RNNs are networks with loops in them, allowing information to persist.
+We are tackling GPU training speedup for Recurrent Neural Network(RNN) model. RNNs are networks with loops in them, allowing information to persist.
 
 ![Recurrent Neural Networks have loops.](http://colah.github.io/posts/2015-08-Understanding-LSTMs/img/RNN-rolled.png)
 
@@ -76,5 +34,49 @@ Then the unrolled lstms for the 2 sentences are of different length. The varianc
 
 What's more, same problem lies in almost every learning task using lstm model. For example, in machine translation, the training data consists of a pair of sentence of different languages. It requires more insight into the task to allocate training data. Thus, We want to design a general data aligning method that can be computed efficiently. 
 
-## Future work: What is Model Parallelism
+# Data Parallelism with Bucketing
+Todo: explain what's data parallelism is here before explaining the result. 
+
+# Results
+
+![](https://cloud.githubusercontent.com/assets/5545640/14548692/56003346-0287-11e6-859e-8e15c4f8f458.png)
+
+The figure above shows the speedup of no-bucketing, default-bucketing and auto bucketing in 1 to 4 gpu situations. Our methods gets the highest results.
+
+![](https://cloud.githubusercontent.com/assets/5545640/14548483/2677ce06-0285-11e6-8cfe-24a16465119e.png)
+
+The figure above shows the training time of three methods when using mini-batch of size 32. We can see our method outperform the benchmark. One thing to notice is that when batch size is small, the computation intensity is low. More portion of time is spent on communication between GPUs. Thus, the time goes up with GPU number.
+
+![](https://cloud.githubusercontent.com/assets/5545640/14548485/29a94b90-0285-11e6-8364-b8f814ca043d.png)
+
+The figure above shows the training time of three methods when using mini-batch of size 128. We can see our method outperform the benchmark.
+
+## Model Parallelism
+
+
+
+
+# APPENDIX 
+
+## What is LSTM
+Christopher Olah has a [great blog post](http://colah.github.io/posts/2015-08-Understanding-LSTMs/) about LSTM with beautiful and clear illustrations. So we will not repeat the definition and explanation of what an LSTM cell is here. 
+
+
+Auto generate bucket with batch size 32 
+
+| Bucket | Batch size | 1 GPU (mins) |  2 GPU (mins) | 3 GPU (mins) | 4 GPU (mins)
+| --- | --- | --- | --- | --- | --- | 
+| no bucket | 32 | 124 | 132 | 152 | Hang
+| 10, 20, 30, 40, 50, 60 | 32 | 45 | 54 | 62 | Hang
+| auto gen | 32 | 34 | 45 | 51 | 62 
+
+
+Auto generate bucket with batch size 128
+
+| Bucket | Batch size | 1 GPU (mins) |  2 GPU (mins) | 3 GPU (mins) | 4 GPU (mins)
+| --- | --- | --- | --- | --- | --- | 
+| no bucket | 128 | 91 | 58 | 63 | 68
+| 10, 20, 30, 40, 50, 60 | 128 | 27 | 21 | 19 | 26 
+| auto gen |128 | 20 (1.35x) | 16(1.31x) | 18(1.05x) | 20(1.3x) 
+
 ==========================
