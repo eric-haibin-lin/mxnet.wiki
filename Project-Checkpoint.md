@@ -23,23 +23,34 @@ The length of sequence of LSTM-RNN unrolled is the length of input sequence. If 
 
 > 2. There is no asbestos in our products now.
 
-Then the unrolled LSTM-RNN models for the 2 sentences are of different length. The variance of unrolled sequence does no harm in a single thread sequential scenario. However, in the training process, we cannot train for one sentence after another. In that case, it might be longer than your Ph.D to finish training. Thus, we need to train sentences in parallel.
+Then the unrolled LSTM-RNN models for the 2 sentences are of different length. **Models of different lengths indicate different amount of computation to be done.** The variance of unrolled sequence does no harm in a single thread sequential scenario. However, in the training process, we cannot train for one sentence after another. In that case, it might be longer than your Ph.D to finish training. Thus, we need to train sentences in parallel.
 
-***Here comes the problem.*** Variance of sentence length means variance of training workload within a mini-batch(usually we train 32-100 data at a time as a mini-batch). However, it is too much a waste of memory and time to unroll several lstm model for a mini-batch. In practice, machine learning framework will pad non-information words at the end of short sentences to make all the sentences the same length.  Clearly, this implementation will results in waste of computation. 
+***Here comes the problem.*** Variance of sentence length means variance of training workload within a mini-batch(usually we train 32-100 data at a time as a mini-batch). However, it is too much a waste of memory and time to unroll several LSTM model for a mini-batch when the length variables significantly. In practice, machine learning framework will pad non-information words at the end of short sentences to make all the models the same length within the same batch.  Clearly, this implementation will results in waste of computation. 
 
-<img width="592" alt="screen shot 2016-04-18 at 12 17 28 am" src="https://cloud.githubusercontent.com/assets/5545640/14593636/f7acc806-04fa-11e6-95c5-ca12d6218152.png">
+What's more, same problem lies in almost every learning task using LSTM model. For example, in machine translation, the training data consists of a pair of sentence of different languages. It requires more insight into the task to allocate training data. Thus, We want to design a general data aligning method that can be computed efficiently. To illustrate the problem, we denote wasted computation with LSTM-cells in white in the following figure (we used mini-batch of size 2 just for illustration purpose). 
 
-What's more, same problem lies in almost every learning task using lstm model. For example, in machine translation, the training data consists of a pair of sentence of different languages. It requires more insight into the task to allocate training data. Thus, We want to design a general data aligning method that can be computed efficiently. 
+<img width="591" alt="screen shot 2016-04-18 at 1 59 30 pm" src="https://cloud.githubusercontent.com/assets/5545640/14614158/cf4160a2-056d-11e6-9c9d-907d4b17423a.png">
 
-After bucketing 
+# MAIN IDEA OF BUCKETING 
 
-<img width="596" alt="screen shot 2016-04-18 at 12 28 36 am" src="https://cloud.githubusercontent.com/assets/5545640/14593747/8bdc0626-04fc-11e6-92c5-010671810602.png">
+The approach we take to solve this problem is called bucketing. The basic idea is to re-organize model construction and initialization, minimal computation cost is paid to align inputs to the same-length model for each mini-batch. For example, the model to train the previous 2 mini-batches will re-organized in the following figure. 
 
+<img width="585" alt="screen shot 2016-04-18 at 1 55 03 pm" src="https://cloud.githubusercontent.com/assets/5545640/14614035/4525f4fa-056d-11e6-97ba-cdf8c448edc2.png">
+
+With the bucketing idea in mind, we further illustrate two ways to train LSTM models in parallel: **data parallelism** and **model parallelism**.  
 
 # Data Parallelism with Bucketing
 Todo: explain what's data parallelism is here before explaining the result. 
 
 <img width="623" alt="screen shot 2016-04-17 at 11 56 05 pm" src="https://cloud.githubusercontent.com/assets/5545640/14593397/fb765414-04f7-11e6-84a5-f28fcd0a1a23.png">
+
+
+## Model Parallelism
+
+<img width="281" alt="screen shot 2016-04-17 at 11 56 31 pm" src="https://cloud.githubusercontent.com/assets/5545640/14593403/08074a80-04f8-11e6-9c3b-e574e830912c.png">
+
+# APPENDIX 
+
 
 # Results
 
@@ -56,12 +67,6 @@ The figure above shows the training time of three methods when using mini-batch 
 
 The figure above shows the training time of three methods when using mini-batch of size 128. We can see our method outperform the benchmark.
 
-## Model Parallelism
-
-<img width="281" alt="screen shot 2016-04-17 at 11 56 31 pm" src="https://cloud.githubusercontent.com/assets/5545640/14593403/08074a80-04f8-11e6-9c3b-e574e830912c.png">
-
-
-# APPENDIX 
 
 ## What is LSTM
 Christopher Olah has a [great blog post](http://colah.github.io/posts/2015-08-Understanding-LSTMs/) about LSTM with beautiful and clear illustrations. So we will not repeat the definition and explanation of what an LSTM cell is here. 
