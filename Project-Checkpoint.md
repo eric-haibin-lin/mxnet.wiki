@@ -50,10 +50,12 @@ In order to get better performance, it is ideal that GPUs will not idle for a lo
 
 # MODEL PARALLELISM WITH BUCKETING
 
-<img width="478" alt="screen shot 2016-04-18 at 2 20 59 pm" src="https://cloud.githubusercontent.com/assets/5545640/14619803/46f4b9f0-0587-11e6-8bb3-0a0da6c97f8a.png">
+<img width="492" alt="screen shot 2016-04-18 at 6 15 21 pm" src="https://cloud.githubusercontent.com/assets/5545640/14621537/99ac8394-0591-11e6-9bef-19f9fb22a353.png">
 
 
 # PRELIMINARY RESULTS
+
+We used a multi-GPU-socket machine with 4 GeForce GTX 750 Ti GPU's installed. Each GPU has 2GB memory capacity. 
 
 <img width="524" alt="screen shot 2016-04-14 at 11 02 39 pm" src="https://cloud.githubusercontent.com/assets/5545640/14548692/56003346-0287-11e6-859e-8e15c4f8f458.png">
 
