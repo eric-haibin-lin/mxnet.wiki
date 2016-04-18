@@ -14,21 +14,16 @@ In a word, we achieved what we planned on the schedule.
 
 
 # THE PROBLEM WE'RE SOLVING
-==========================
-We are tackling GPU training speedup for Recurrent Neural Network(RNN) model. RNNs are networks with loops in them, allowing information to persist.
-
-![Recurrent Neural Networks have loops.](http://colah.github.io/posts/2015-08-Understanding-LSTMs/img/RNN-rolled.png)
-
-As you can see, the output `h_t` is also the input. Thinking about a sequence of input `x_1,...,x_t`, the model needs to be unrolled.
+We are tackling multiple-GPU training speedup for Recurrent Neural Network(RNN) model. RNNs are networks with loops in them, allowing information to persist. The model on the left side of the equation is a typical RNN network whose output `h_t` is fed as part of the input to the next layer. If the input is a sequence of `x_1,...,x_t`, the model needs to be unrolled as suggested on the right side of the equation. **The arrows in the model indicates data dependency during training**.
 
 ![An unrolled RNN](http://colah.github.io/posts/2015-08-Understanding-LSTMs/img/RNN-unrolled.png)
 
-The length of sequence of lstm unrolled is the length of input sequence. If we have such input sentence(word sequence):
+The length of sequence of LSTM-RNN unrolled is the length of input sequence. If we have such input sentence(word sequence):
 > 1. Although preliminary findings were reported more than a year ago the latest results appear in today's new England journal of medicine a forum likely to bring new attention to the problem.
 
 > 2. There is no asbestos in our products now.
 
-Then the unrolled lstms for the 2 sentences are of different length. The variance of unrolled sequence does no harm in a single thread sequential scenario. However, in the training process, we cannot train for one sentence after another. In that case, it might be longer than your Ph.D to finish training. Thus, we need to train sentences in parallel.
+Then the unrolled LSTM-RNN models for the 2 sentences are of different length. The variance of unrolled sequence does no harm in a single thread sequential scenario. However, in the training process, we cannot train for one sentence after another. In that case, it might be longer than your Ph.D to finish training. Thus, we need to train sentences in parallel.
 
 ***Here comes the problem.*** Variance of sentence length means variance of training workload within a mini-batch(usually we train 32-100 data at a time as a mini-batch). However, it is too much a waste of memory and time to unroll several lstm model for a mini-batch. In practice, machine learning framework will pad non-information words at the end of short sentences to make all the sentences the same length.  Clearly, this implementation will results in waste of computation. 
 
