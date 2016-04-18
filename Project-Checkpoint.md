@@ -50,7 +50,7 @@ In order to get better performance, it is ideal that GPUs will not idle for a lo
 
 # MODEL PARALLELISM WITH BUCKETING
 
-<img width="478" alt="screen shot 2016-04-18 at 2 20 59 pm" src="https://cloud.githubusercontent.com/assets/5545640/14614824/daead5de-0570-11e6-81fa-2c06b9b7b978.png">
+<img width="478" alt="screen shot 2016-04-18 at 2 20 59 pm" src="https://cloud.githubusercontent.com/assets/5545640/14619803/46f4b9f0-0587-11e6-8bb3-0a0da6c97f8a.png">
 
 
 # PRELIMINARY RESULTS
