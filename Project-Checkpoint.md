@@ -43,11 +43,11 @@ Todo: explain what's data parallelism is here before explaining the result.
 
 # Results
 
-![](https://cloud.githubusercontent.com/assets/5545640/14548692/56003346-0287-11e6-859e-8e15c4f8f458.png)
+<img width="524" alt="screen shot 2016-04-14 at 11 02 39 pm" src="https://cloud.githubusercontent.com/assets/5545640/14548692/56003346-0287-11e6-859e-8e15c4f8f458.png">
 
 The figure above shows the speedup of no-bucketing, default-bucketing and auto bucketing in 1 to 4 gpu situations. Our methods gets the highest results.
 
-![](https://cloud.githubusercontent.com/assets/5545640/14548483/2677ce06-0285-11e6-8cfe-24a16465119e.png)
+<img width="524" alt="screen shot 2016-04-14 at 11 02 39 pm" src="https://cloud.githubusercontent.com/assets/5545640/14548483/2677ce06-0285-11e6-8cfe-24a16465119e.png">
 
 The figure above shows the training time of three methods when using mini-batch of size 32. We can see our method outperform the benchmark. One thing to notice is that when batch size is small, the computation intensity is low. More portion of time is spent on communication between GPUs. Thus, the time goes up with GPU number.
 
