@@ -67,15 +67,9 @@ On the other hand, we measured the training time with different strategies: (1) 
 
 <img width="524" alt="screen shot 2016-04-14 at 11 02 39 pm" src="https://cloud.githubusercontent.com/assets/5545640/14548692/56003346-0287-11e6-859e-8e15c4f8f458.png">
 
-The figure above shows the speedup of no-bucketing, default-bucketing and auto bucketing in 1 to 4 gpu situations. Our methods gets the highest results.
-
+The figure above shows the speedup of no-bucketing, default-bucketing and auto bucketing in 1 to 3 GPU's. Our methods gets the best speedup results.
 
 # APPENDIX 
-
-## What is LSTM
-Christopher Olah has a [great blog post](http://colah.github.io/posts/2015-08-Understanding-LSTMs/) about LSTM with beautiful and clear illustrations. So we will not repeat the definition and explanation of what an LSTM cell is here. 
-
-
 Auto generate bucket with batch size 32 
 
 | Bucket | Batch size | 1 GPU (mins) |  2 GPU (mins) | 3 GPU (mins) | 4 GPU (mins)
