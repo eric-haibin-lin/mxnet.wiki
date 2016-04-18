@@ -63,14 +63,18 @@ We trained a LSTM-RNN language model with 200 hidden units, 2 LSTM layers, 200 e
 
 We notice that the trends are different in the two figures. When the batch size is set to 32, arithmetic intensity of training per batch is lower than when batch size is set to 128 since there's less data to process per batch. The fact that training takes long with larger number of GPU's is caused by the cost of communication between GPU's. Each of the GPU's has to access and update the same shared model parameters after each iteration, and more GPU's lead to more contention on the shared resource. Also, there's fixed cost when setting up training model for each GPU (e.g. data & parameter movement). These factors explain why the training speed is not as good when batch size is small. When the batch size is increased to 128, however, training time drops as the number of GPU's increases because the computation intensity is higher. 
 
-On the other hand, we measured the training time with different strategies: (1) no bucketing, (2) static default bucketing, (3) auto generated bucketing based on dataset distribution. The figure above shows that method (2) and (3) outperform the baseline (1). Method (2) creates a default bucket setting of range [0-10, 10-20, 20-30, 30-40, 40-50, 50-60+], which is reasonable to the PTB dataset. The result shows that even a default static bucketing setting benefits the training speed to around 3x since lots of padding and wasted computation are avoided. Method (3) generates more fine-grained bucketing according to dataset and achieved even more speed up compared to method (2). 
+On the other hand, we measured the training time with different strategies: (1) no bucketing, (2) static default bucketing, (3) auto generated bucketing based on dataset distribution. The figure above shows that method (2) and (3) outperform the baseline (1). Method (2) creates a default bucket setting of range [0-10, 10-20, 20-30, 30-40, 40-50, 50-60+], which is reasonable to the PTB dataset. The result shows that even a default static bucketing setting benefits the training speed to around 3x since lots of padding and wasted computation are avoided. Method (3) generates more fine-grained bucketing according to dataset and achieved even more speed up compared to method (2). The cost of generating the bucketing itself is negligible compared to the whole training cost. 
 
 <img width="524" alt="screen shot 2016-04-14 at 11 02 39 pm" src="https://cloud.githubusercontent.com/assets/5545640/14548692/56003346-0287-11e6-859e-8e15c4f8f458.png">
 
 The figure above shows the speedup of no-bucketing, default-bucketing and auto bucketing in 1 to 3 GPU's. Our methods gets the best speedup results.
 
+On the other hand, we also analysed the impact of batch size vs. converge rate of the model. We trained the same LSTM model with default bucketing on 1 GPU, and the loss function per epoch is shown as below. What we discovered is that a smaller batch size leads to faster convergence per epoch. This reminds us that despite the fact that larger batch size increases arithmetic intensity and faster parallel training per epoch, the convergence of the model isn't necessarily faster. We need to keep in mind that training of small batch size requires fewer number of iterations for the model to converge.   
+
+<img width="446" alt="screen shot 2016-04-16 at 11 13 25 pm" src="https://cloud.githubusercontent.com/assets/5545640/14584824/e8956116-0428-11e6-94da-de48710e5b14.png">
+
 # APPENDIX 
-Auto generate bucket with batch size 32 
+### Raw data for auto generate bucket experiment with batch size 32 
 
 | Bucket | Batch size | 1 GPU (mins) |  2 GPU (mins) | 3 GPU (mins) | 4 GPU (mins)
 | --- | --- | --- | --- | --- | --- | 
@@ -79,18 +83,15 @@ Auto generate bucket with batch size 32
 | auto gen | 32 | 34 | 45 | 51 | 62 
 
 
-Auto generate bucket with batch size 128
+### Raw data for auto generate bucket experiment with batch size 128
 
 | Bucket | Batch size | 1 GPU (mins) |  2 GPU (mins) | 3 GPU (mins) | 4 GPU (mins)
 | --- | --- | --- | --- | --- | --- | 
 | no bucket | 128 | 91 | 58 | 63 | 68
 | 10, 20, 30, 40, 50, 60 | 128 | 27 | 21 | 19 | 26 
-| auto gen |128 | 20 (1.35x) | 16(1.31x) | 18(1.05x) | 20(1.3x) 
+| auto gen |128 | 20 | 16 | 18 | 20 
 
-<img width="446" alt="screen shot 2016-04-16 at 11 13 25 pm" src="https://cloud.githubusercontent.com/assets/5545640/14584824/e8956116-0428-11e6-94da-de48710e5b14.png">
-
-Figure 4: Default Bucket, 1 GPU 
-
+### Memory consumption with data parallelism training
 
 | Batch size | Memory (MB) 
 | --- | --- | 
