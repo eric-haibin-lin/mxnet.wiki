@@ -5,6 +5,13 @@ In the past 2 weeks, we have implemented a general bucket-based training schedul
 
 We have also gone through the model parallel based mxnet framework and plan to write a optimized data loader for it.
 
+## Progress so far
+* Week 1: project proposal, background study, reviewing existing codebase (done)
+* Week 2: basic performance benchmark (done)
+* Week 3-4: Apply the bucket based approach to data parallelism training and benchmark performance (done) 
+* <del>Week 5-6: Write the bunch based approach and get performance compare.</del> 
+*  **Week 5-6: Apply the bucket based approach to model parallelism and benchmark performance** (changed plan)
+
 # Results
 --------------------------
 In a word, we achieved everything on the schedule. 
@@ -68,3 +75,6 @@ Then the unrolled lstms for the 2 sentences are of different length. The varianc
 ***Here comes the problem.*** Variance of sentence length means variance of training workload within a mini-batch(usually we train 32-100 data at a time as a mini-batch). However, it is too much a waste of memory and time to unroll several lstm model for a mini-batch. In practice, machine learning framework will pad non-information words at the end of short sentences to make all the sentences the same length.  Clearly, this implementation will results in waste of computation. 
 
 What's more, same problem lies in almost every learning task using lstm model. For example, in machine translation, the training data consists of a pair of sentence of different languages. It requires more insight into the task to allocate training data. Thus, We want to design a general data aligning method that can be computed efficiently. 
+
+## Future work: What is Model Parallelism
+==========================
