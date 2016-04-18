@@ -27,10 +27,19 @@ Then the unrolled LSTM-RNN models for the 2 sentences are of different length. T
 
 ***Here comes the problem.*** Variance of sentence length means variance of training workload within a mini-batch(usually we train 32-100 data at a time as a mini-batch). However, it is too much a waste of memory and time to unroll several lstm model for a mini-batch. In practice, machine learning framework will pad non-information words at the end of short sentences to make all the sentences the same length.  Clearly, this implementation will results in waste of computation. 
 
+<img width="592" alt="screen shot 2016-04-18 at 12 17 28 am" src="https://cloud.githubusercontent.com/assets/5545640/14593636/f7acc806-04fa-11e6-95c5-ca12d6218152.png">
+
 What's more, same problem lies in almost every learning task using lstm model. For example, in machine translation, the training data consists of a pair of sentence of different languages. It requires more insight into the task to allocate training data. Thus, We want to design a general data aligning method that can be computed efficiently. 
+
+After bucketing 
+
+<img width="596" alt="screen shot 2016-04-18 at 12 28 36 am" src="https://cloud.githubusercontent.com/assets/5545640/14593747/8bdc0626-04fc-11e6-92c5-010671810602.png">
+
 
 # Data Parallelism with Bucketing
 Todo: explain what's data parallelism is here before explaining the result. 
+
+<img width="623" alt="screen shot 2016-04-17 at 11 56 05 pm" src="https://cloud.githubusercontent.com/assets/5545640/14593397/fb765414-04f7-11e6-84a5-f28fcd0a1a23.png">
 
 # Results
 
@@ -42,13 +51,14 @@ The figure above shows the speedup of no-bucketing, default-bucketing and auto b
 
 The figure above shows the training time of three methods when using mini-batch of size 32. We can see our method outperform the benchmark. One thing to notice is that when batch size is small, the computation intensity is low. More portion of time is spent on communication between GPUs. Thus, the time goes up with GPU number.
 
-![](https://cloud.githubusercontent.com/assets/5545640/14548485/29a94b90-0285-11e6-8364-b8f814ca043d.png)
+<img width="524" alt="screen shot 2016-04-14 at 11 02 39 pm" src="https://cloud.githubusercontent.com/assets/5545640/14550256/1f01d45e-0295-11e6-8f39-65a3971b22d5.png">
+
 
 The figure above shows the training time of three methods when using mini-batch of size 128. We can see our method outperform the benchmark.
 
 ## Model Parallelism
 
-
+<img width="281" alt="screen shot 2016-04-17 at 11 56 31 pm" src="https://cloud.githubusercontent.com/assets/5545640/14593403/08074a80-04f8-11e6-9c3b-e574e830912c.png">
 
 
 # APPENDIX 
@@ -73,5 +83,16 @@ Auto generate bucket with batch size 128
 | no bucket | 128 | 91 | 58 | 63 | 68
 | 10, 20, 30, 40, 50, 60 | 128 | 27 | 21 | 19 | 26 
 | auto gen |128 | 20 (1.35x) | 16(1.31x) | 18(1.05x) | 20(1.3x) 
+
+<img width="446" alt="screen shot 2016-04-16 at 11 13 25 pm" src="https://cloud.githubusercontent.com/assets/5545640/14584824/e8956116-0428-11e6-94da-de48710e5b14.png">
+
+Figure 4: Default Bucket, 1 GPU 
+
+
+| Batch size | Memory (MB) 
+| --- | --- | 
+| 32 | 367 |
+| 64 | 515 |
+| 128 | 764 |
 
 ==========================
