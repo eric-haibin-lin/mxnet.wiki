@@ -69,9 +69,10 @@ On the other hand, we measured the training time with different strategies: (1) 
 
 The figure above shows the speedup of no-bucketing, default-bucketing and auto bucketing in 1 to 3 GPU's. Our methods gets the best speedup results.
 
+<img width="446" alt="screen shot 2016-04-16 at 11 13 25 pm" src="https://cloud.githubusercontent.com/assets/5545640/14584824/e8956116-0428-11e6-94da-de48710e5b14.png">
+
 On the other hand, we also analysed the impact of batch size vs. converge rate of the model. We trained the same LSTM model with default bucketing on 1 GPU, and the loss function per epoch is shown as below. What we discovered is that a smaller batch size leads to faster convergence per epoch. This reminds us that despite the fact that larger batch size increases arithmetic intensity and faster parallel training per epoch, the convergence of the model isn't necessarily faster. We need to keep in mind that training of small batch size requires fewer number of iterations for the model to converge.   
 
-<img width="446" alt="screen shot 2016-04-16 at 11 13 25 pm" src="https://cloud.githubusercontent.com/assets/5545640/14584824/e8956116-0428-11e6-94da-de48710e5b14.png">
 
 # APPENDIX 
 ### Raw data for auto generate bucket experiment with batch size 32 
