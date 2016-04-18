@@ -31,6 +31,8 @@ What's more, same problem lies in almost every learning task using LSTM model. F
 
 <img width="591" alt="screen shot 2016-04-18 at 1 59 30 pm" src="https://cloud.githubusercontent.com/assets/5545640/14614158/cf4160a2-056d-11e6-9c9d-907d4b17423a.png">
 
+As the final picture of our project, we would love to design a general bucketing policy for lstm based training. We will either generate buckets automatically or provide simple API for users to define their workload without having to go deep about parallel implementation. Right now our first version of auto bucketing has been merged into master branch of [mxnet](https://github.com/dmlc/mxnet).
+
 # MAIN IDEA OF BUCKETING 
 
 The approach we take to solve this problem is called bucketing. The basic idea is to re-organize model construction and initialization, minimal computation cost is paid to align inputs to the same-length model for each mini-batch. For example, the model to train the previous 2 mini-batches will re-organized in the following figure. 
