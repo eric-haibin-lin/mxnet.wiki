@@ -123,4 +123,5 @@ We can present the training time results of our new extended mxnet on PTB traini
 - Graph of study of our method's influence on converge rate.
 
 Hopefully we can report results/progress on a English-French machine translation task. We are working on this with authors of mxnet.
+
 ==========================
