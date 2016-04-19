@@ -50,8 +50,13 @@ In order to get better performance, it is ideal that GPUs will not idle for a lo
 
 # MODEL PARALLELISM WITH BUCKETING
 
+Model parallelism has been under heated discussion in applied machine learning recently. Originally, it is designed for super large convolutional layer in GoogleNet. We borrow the idea to place each layer in one GPU. The primitive for model parallel is the layers in neural network model. The benefit it brings is that GPU does not have to maintain all the layers in memory, which relieves the memory limitation in large scale tasks(for example, machine translation).
+
 <img width="492" alt="screen shot 2016-04-18 at 6 15 21 pm" src="https://cloud.githubusercontent.com/assets/5545640/14621537/99ac8394-0591-11e6-9bef-19f9fb22a353.png">
 
+In the figure above, we assign different lstm model to different GPUs. After GPU1 finish computing layer 1 with first sentence. The output will be given to GPU0. At the same time, GPU1 will fetch the next sentence and start training.
+
+As we all know, the pipeline-like design will have bottle neck if one of the unit is clearly slower than others. Here, good bucketing can make sure that sentences from a mini-batch is of same length. It helps us getting good performance.
 
 # PRELIMINARY RESULTS
 
