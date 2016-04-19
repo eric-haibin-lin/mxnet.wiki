@@ -12,7 +12,6 @@ In the past 2 weeks, we have implemented a general bucket-based training schedul
 
 In a word, we achieved what we planned on the schedule. 
 
-
 # THE PROBLEM WE'RE SOLVING
 We are tackling multiple-GPU training speedup for Recurrent Neural Network(RNN) model. RNNs are networks with loops in them, allowing information to persist. The model on the left side of the equation is a typical RNN network whose output `h_t` is fed as part of the input to the next layer. If the input is a sequence of `x_1,...,x_t`, the model needs to be unrolled as suggested on the right side of the equation. **The arrows in the model indicates data dependency during training**.
 
@@ -32,6 +31,18 @@ What's more, same problem lies in almost every learning task using LSTM model. F
 <img width="591" alt="screen shot 2016-04-18 at 1 59 30 pm" src="https://cloud.githubusercontent.com/assets/5545640/14614158/cf4160a2-056d-11e6-9c9d-907d4b17423a.png">
 
 As the final picture of our project, we would love to design a general bucketing policy for lstm based training. We will either generate buckets automatically or provide simple API for users to define their workload without having to go deep about parallel implementation. Right now our first version of auto bucketing has been merged into master branch of [mxnet](https://github.com/dmlc/mxnet).
+
+## OVERVIEW OF WORKFLOW
+Here is an overview of how we train a lstm model.
+```
+1. Generate buckets based on dataset.
+2. Sample data into mini-batches using buckets.
+3. for each mini-batch in mini-batches:
+4.         forward data in unrolled lstm model.
+5.         compute loss function for the mini-batch.
+6.         use KVStore database to update parameters in the model
+7.         IF there is unvisited mini-batch, return to 3. ELSE ends.
+```
 
 # MAIN IDEA OF BUCKETING 
 
