@@ -91,7 +91,7 @@ On the other hand, we also analysed the impact of batch size vs. converge rate o
 
 
 # APPENDIX 
-### Raw data for auto generate bucket experiment with batch size 32 
+### Raw data for bucketing experiment, batch size 32 
 
 | Bucket | Batch size | 1 GPU (mins) |  2 GPU (mins) | 3 GPU (mins) | 4 GPU (mins)
 | --- | --- | --- | --- | --- | --- | 
@@ -100,7 +100,7 @@ On the other hand, we also analysed the impact of batch size vs. converge rate o
 | auto gen | 32 | 34 | 45 | 51 | 62 
 
 
-### Raw data for auto generate bucket experiment with batch size 128
+### Raw data for bucketing experiment, batch size 128
 
 | Bucket | Batch size | 1 GPU (mins) |  2 GPU (mins) | 3 GPU (mins) | 4 GPU (mins)
 | --- | --- | --- | --- | --- | --- | 
