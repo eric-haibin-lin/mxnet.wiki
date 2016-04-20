@@ -55,19 +55,19 @@ With the bucketing idea in mind, we further illustrate two ways to train LSTM mo
 # DATA PARALLELISM WITH BUCKETING
 One way to parallel rnn training is using data parallelism. The primitive of parallel is data. In our case, the primitive we divide workload on is sentence. The figure below shows how training a small batch of 2 sentences is assigned to 2 GPUs. Each GPU will be responsible for forwarding the embedded vector. Then they will combine the loss and backpropagate gradiants.
 
-<img width="692" alt="screen shot 2016-04-18 at 2 20 36 pm" src="https://cloud.githubusercontent.com/assets/5545640/14614823/dae08aa2-0570-11e6-9f1d-71f8e7e0ecde.png">
+<img width="500" alt="screen shot 2016-04-18 at 2 20 36 pm" src="https://cloud.githubusercontent.com/assets/5545640/14614823/dae08aa2-0570-11e6-9f1d-71f8e7e0ecde.png">
 
 In order to get better performance, it is ideal that GPUs will not idle for a long time waiting for others to complete their works. Thus, aligned data with similar length can help speeding up the training. Our approach will select `batch_size` number of sentences with same or similar length to form them as a batch. So that we can get the best performance for training.
 
 # MODEL PARALLELISM WITH BUCKETING
 
-Model parallelism has been under heated discussion in applied machine learning recently. Originally, it is designed for super large convolutional layer in GoogleNet. We borrow the idea to place each layer in one GPU. The primitive for model parallel is the layers in neural network model. The benefit it brings is that GPU does not have to maintain all the layers in memory, which relieves the memory limitation in large scale tasks(for example, machine translation).
+Model parallelism has been under heated discussion in applied machine learning recently. Originally, it is designed for super large convolutional layer in GoogleNet. We borrow the idea to place each layer in one GPU. The primitive for model parallel is the layers in neural network model. The benefit it brings is that GPU does not have to maintain all the layers in memory, which relieves the memory limitation in large scale tasks(for example, machine translation). 
 
 <img width="492" alt="screen shot 2016-04-18 at 6 15 21 pm" src="https://cloud.githubusercontent.com/assets/5545640/14621537/99ac8394-0591-11e6-9bef-19f9fb22a353.png">
 
-In the figure above, we assign different lstm model to different GPUs. After GPU1 finish computing layer 1 with first sentence. The output will be given to GPU0. At the same time, GPU1 will fetch the next sentence and start training.
+In the figure above, we assign different lstm model to different GPUs. After GPU1 finish computing layer 1 with first sentence. The output will be given to GPU 0. At the same time, GPU1 will fetch the next sentence and start training. This is significantly different from data parallelism that there's no contention to update the shared model at the end of each iteration, and most of the communication happens during pipelining intermediate results between GPU's. 
 
-As we all know, the pipeline-like design will have bottle neck if one of the unit is clearly slower than others. Here, good bucketing can make sure that sentences from a mini-batch is of same length. It helps us getting good performance.
+As we all know, the pipeline-like design will have bottleneck if one of the unit is clearly slower than others. Here, good bucketing can make sure that sentences from a mini-batch is of same length. It helps us getting good performance.
 
 # PRELIMINARY RESULTS
 
@@ -77,7 +77,7 @@ We trained a LSTM-RNN language model with 200 hidden units, 2 LSTM layers, 200 e
 
 <img width="897" alt="screen shot 2016-04-18 at 6 41 38 pm" src="https://cloud.githubusercontent.com/assets/5545640/14622720/0f960e9c-059a-11e6-95c6-6df277d5582f.png">
 
-We notice that the trends are different in the two figures. When the batch size is set to 32, arithmetic intensity of training per batch is lower than when batch size is set to 128 since there's less data to process per batch. The fact that training takes long with larger number of GPU's is caused by the cost of communication between GPU's. Each of the GPU's has to access and update the same shared model parameters after each iteration, and more GPU's lead to more contention on the shared resource. Also, there's fixed cost when setting up training model for each GPU (e.g. data & parameter movement). These factors explain why the training speed is not as good when batch size is small. When the batch size is increased to 128, however, training time drops as the number of GPU's increases because the computation intensity is higher. 
+We notice that the trends are different in the two figures. When the batch size is set to 32, arithmetic intensity of training per batch is lower than when batch size is set to 128 since there's less data to process per batch. The fact that training takes long with larger number of GPU's is caused by the cost of communication between GPU's. Each of the GPU's has to access and update the same shared model parameters(parameters of size over 100MB) after each iteration, and more GPU's lead to more contention on the shared resource. Also, there's fixed cost when setting up training model for each GPU (e.g. data & parameter movement). These factors explain why the training speed is not as good when batch size is small. When the batch size is increased to 128, however, training time drops as the number of GPU's increases because the computation intensity is higher. 
 
 On the other hand, we measured the training time with different strategies: (1) no bucketing, (2) static default bucketing, (3) auto generated bucketing based on dataset distribution. The figure above shows that method (2) and (3) outperform the baseline (1). Method (2) creates a default bucket setting of range [0-10, 10-20, 20-30, 30-40, 40-50, 50-60+], which is reasonable to the PTB dataset. The result shows that even a default static bucketing setting benefits the training speed to around 3x since lots of padding and wasted computation are avoided. Method (3) generates more fine-grained bucketing according to dataset and achieved even more speed up compared to method (2). The cost of generating the bucketing itself is negligible compared to the whole training cost. 
 
