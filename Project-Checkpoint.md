@@ -116,7 +116,7 @@ On the other hand, we also analysed the impact of batch size vs. converge rate o
 | 64 | 515 |
 | 128 | 764 |
 
-# WHAT WE CAN PRESENT ON MAY.9TH
+# WHAT WE CAN PRESENT ON MAY 9TH
 We can present the training time results of our new extended mxnet on PTB training task. We can present
 - Raw data table for training time on different GPU.
 - Graph of training time comparison between our approach and old version of mxnet and other learning framework.
