@@ -52,7 +52,7 @@ blog picture, etc. Already have.
 -benefit: easy to implement
 -benefit: good workload balance
 
-## DP does not scale well
+## DP does not scale well on GPU
 
 -picture: DP does not scale well
 -communication is the main reason
@@ -61,4 +61,25 @@ blog picture, etc. Already have.
 ## Raising batch size will do little help
 - 2 picture
 
-## MP 101 
+## MP 101: Using multi GPU as a pipeline 
+
+- copy
+
+## MP scales better than DP
+
+- memory is better, (data)
+- lower sync cost
+- Communication cost is lower, (table data)
+
+## Experiments results prove MP scales better.
+
+- resutls
+
+## Implementing MP requires good knowledge of workload
+
+- assigning MP on multi GPU is tricky
+- table results
+
+## Final Conclusion: MP > DP in training RNN on multi GPU.
+
+- a table and explainnation
