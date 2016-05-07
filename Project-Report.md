@@ -34,6 +34,14 @@ Break down the workload. Where are the dependencies in the program? How much par
 
 ### Bucketing
 
+TODO: Add description 
+
+Before Bucketing 
+<img width="536" alt="screen shot 2016-05-06 at 10 32 30 pm" src="https://cloud.githubusercontent.com/assets/5545640/15089798/78d98476-13da-11e6-901f-3e4a7173a271.png">
+
+After Bucketing
+
+<img width="546" alt="screen shot 2016-05-06 at 10 29 37 pm" src="https://cloud.githubusercontent.com/assets/5545640/15089789/1414a930-13da-11e6-9fe6-3b8f9029ea19.png">
 ### Data Parallel 
 
 ### Model Parallel 
