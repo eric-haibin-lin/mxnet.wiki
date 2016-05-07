@@ -50,9 +50,13 @@ Break down the workload. Where are the dependencies in the program? How much par
 > Was your choice of machine target sound? (If you chose a GPU, would a CPU have been a better choice? Or vice versa.)
 
 
+
+
 Speedup of Model Parallel and Data Parallel 
 DP [10-60], 32, 8 layer, 400 200
 <img width="546" alt="screen shot 2016-05-06 at 8 24 25 pm" src="https://cloud.githubusercontent.com/assets/5545640/15088982/9b412454-13c8-11e6-928e-a37e93a2b888.png">
+
+
 
 
 ## REFERENCES. 
