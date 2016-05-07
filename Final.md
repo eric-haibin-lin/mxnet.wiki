@@ -24,7 +24,7 @@ blog picture, etc. Already have.
 
 - Bucketing is to collect sequences of similar length in the same training batch so as to reduce unnecessary workload.
 - A picture
-- Meanwhile, unrolled LSTM models can share memory space accross batches.
+- Meanwhile, unrolled LSTM models can share memory space across batches.
 - Recent works, e.g. Torch, have introduced bucketing.
 
 ## Auto-generating buckets from data gets the best speed up on LSTM training.
@@ -35,3 +35,30 @@ blog picture, etc. Already have.
 
 
 -----------------------
+
+
+# Using Data Parallelism or Model Parallelism to train RNN on multi GPU.
+
+## Training LSTM on multi GPU is beneficial while challenging.
+
+-beneficial: easy to see
+-challenging: from paper.
+-2 way: DP or MP
+
+## DP 101
+
+-picture
+-illustration
+-benefit: easy to implement
+-benefit: good workload balance
+
+## DP does not scale well
+
+-picture: DP does not scale well
+-communication is the main reason
+-memory usage is bad too.
+
+## Raising batch size will do little help
+- 2 picture
+
+## MP 101 
