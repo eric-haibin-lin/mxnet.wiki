@@ -49,7 +49,7 @@ The computation overhead to generate such buckets is negligible compared to the 
 
 -----------------------
 
-# Using Data Parallelism or Model Parallelism to train LSTM on multi GPU.
+# Using Data Parallelism or Model Parallelism to train LSTM on multi GPU
 
 ## Training LSTM on multi GPU is beneficial while challenging
 
@@ -88,7 +88,7 @@ In the figure above, we assign different lstm model to different GPUs. After GPU
 
 
 
-## Experiments results prove MP scales better.
+## Experiments results prove MP scales better
 
 We set up experiments to see how Model Parallelism scales. We trained a 8 layer, 400 hidden units lstm model with encoder and decoder on Penn TreeBank task. We tried the bucketing version and non-bucketing version. The experiment results, displayed in the figure below, show that Model Parallelism can achieve 2x speedup without bucketing and around 5.2x speed up on 4 GPUs.
 
@@ -137,7 +137,7 @@ In conclusion, Model Parallelism is better for training LSTM model on multi-GPU 
 <img width="578" alt="screen shot 2016-05-06 at 7 54 26 pm" src="https://cloud.githubusercontent.com/assets/5545640/15088632/61bf1c26-13c4-11e6-8613-5d4635c77e56.png">
 
 ----------------
-# Appedix
+## Appedix
 
 Speedup of Model Parallel and Data Parallel of the same model: 8 layer LSTM
 <img width="546" alt="screen shot 2016-05-06 at 8 24 25 pm" src="https://cloud.githubusercontent.com/assets/5545640/15088982/9b412454-13c8-11e6-928e-a37e93a2b888.png">
@@ -151,8 +151,10 @@ Convergence of Model Parallel and Data Parallel
 \* DP: 376 sec / epoch
 \* MP: 257 sec / epoch
 
+### Work Division
+Equal amount of work is done by us. 
 
-## REFERENCE 
+## Reference 
 [1] Mikolov, T., Chen, K., Corrado, G., & Dean, J. (2013). Efficient estimation of word representations in vector space. arXiv preprint _arXiv:1301.3781._
 
 [2] Gers, F. A., Schmidhuber, J., & Cummins, F. (2000). Learning to forget: Continual prediction with LSTM. _Neural computation_, 12(10), 2451-2471.
