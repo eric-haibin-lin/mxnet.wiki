@@ -54,17 +54,18 @@ Before Bucketing
 After Bucketing
 
 <img width="546" alt="screen shot 2016-05-06 at 10 29 37 pm" src="https://cloud.githubusercontent.com/assets/5545640/15089789/1414a930-13da-11e6-9fe6-3b8f9029ea19.png">
-### Data Parallel 
 
 Speedup of Bucketing 
 
 <img width="629" alt="screen shot 2016-05-06 at 10 55 20 pm" src="https://cloud.githubusercontent.com/assets/5545640/15089911/a88ab854-13dd-11e6-9e23-d8c10430818f.png">
 
 
+### Data Parallel 
 
 TODO: Add description 
 
 <img width="673" alt="screen shot 2016-05-06 at 10 40 26 pm" src="https://cloud.githubusercontent.com/assets/5545640/15089841/9ddc1d28-13db-11e6-9639-c3eee3df85db.png">
+
 
 ### Model Parallel 
 
