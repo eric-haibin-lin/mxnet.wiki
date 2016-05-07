@@ -24,13 +24,19 @@ Break down the workload. Where are the dependencies in the program? How much par
 
 
 ## APPROACH. 
-Tell us how your implementation works. Your description should be sufficiently detailed to provide the course staff a basic understanding of your approach. Again, it might be very useful to include a figure here illustrating components of the system and/or their mapping to parallel hardware.
+> Tell us how your implementation works. Your description should be sufficiently detailed to provide the course staff a basic understanding of your approach. Again, it might be very useful to include a figure here illustrating components of the system and/or their mapping to parallel hardware.
 
-Describe the technologies used. What language/APIs? What machines did you target?
-Describe how you mapped the problem to your target parallel machine(s). IMPORTANT: How do the data structures and operations you described in part 2 map to machine concepts like cores and threads. (or warps, thread blocks, gangs, etc.)
-Did you change the original serial algorithm to enable better mapping to a parallel machine?
-If your project involved many iterations of optimization, please describe this process as well. What did you try that did not work? How did you arrive at your solution? The notes you've been writing throughout your project should be helpful here. Convince us you worked hard to arrive at a good solution.
-If you started with an existing piece of code, please mention it (and where it came from) here.
+> Describe the technologies used. What language/APIs? What machines did you target?
+> Describe how you mapped the problem to your target parallel machine(s). IMPORTANT: How do the data structures and operations you described in part 2 map to machine concepts like cores and threads. (or warps, thread blocks, gangs, etc.)
+> Did you change the original serial algorithm to enable better mapping to a parallel machine?
+> If your project involved many iterations of optimization, please describe this process as well. What did you try that did not work? How did you arrive at your solution? The notes you've been writing throughout your project should be helpful here. Convince us you worked hard to arrive at a good solution.
+> If you started with an existing piece of code, please mention it (and where it came from) here.
+
+### Bucketing
+
+### Data Parallel 
+
+### Model Parallel 
 
 ## RESULTS. 
 How successful were you at achieving your goals? We expect results sections to differ from project to project, but we expect your evaluation to be very thorough (your project evaluation is a great way to demonstrate you understood topics from this course). Here are a few ideas:
