@@ -58,6 +58,8 @@ After Bucketing
 
 Speedup of Bucketing 
 
+<img width="629" alt="screen shot 2016-05-06 at 10 55 20 pm" src="https://cloud.githubusercontent.com/assets/5545640/15089911/a88ab854-13dd-11e6-9e23-d8c10430818f.png">
+
 
 
 TODO: Add description 
