@@ -9,8 +9,7 @@ Your proposal should include the following basic sections. Not all the sub-bulle
 > ``Example: We parallelized a chess bot. Our 64 core implementation on Blacklight achieves a 40x speedup and won several games on an internet chess server.``
 > ``Example: We accelerated image processing operations using the GPU. Given the speed of our implementation, we demonstrate that a brute-force approach to breaking CAPTCHAS is effective.``
 
-_In the past 2 weeks, we have implemented a general bucket-based training scheduler for PennTreeBank model based on mxnet framework. With this training scheduler, we have achieved 3.5x speedup compared to training without bucketing, and 1.3x speedup compared to training with static bucketing, on a dataset of approximately 1 million words. Furthermore, our bucket-based approach is designed for general purpose and can be applied to other training task easily. Right now we are actively working with author of mxnet to integrate out approach into mxnet framework. We've done intensive work in analysing and improving the performance of data parallelism with bucketing on multiple GPU's in single machine. Our first version of code has been merged into mxnet master branch. In the coming weeks, we're looking into model parallelism with bucketing over multiple GPU on single machine and if time allows, test our approach's speed up with a more complicated LSTM task (English-German translation) in a distributed training on multiple machines with much larger dataset._
-
+We achieved **5.2x** speedup of RNN training on multiple GPU's by model parallel and bucketing techniques on a dataset of approximately 1 million words.
 
 
 ## BACKGROUND. 
