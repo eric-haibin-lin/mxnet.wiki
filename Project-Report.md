@@ -23,7 +23,7 @@ Break down the workload. Where are the dependencies in the program? How much par
 
 
 
-## APPROACH. 
+## APPROACH && Results 
 > Tell us how your implementation works. Your description should be sufficiently detailed to provide the course staff a basic understanding of your approach. Again, it might be very useful to include a figure here illustrating components of the system and/or their mapping to parallel hardware.
 
 > Describe the technologies used. What language/APIs? What machines did you target?
@@ -32,21 +32,6 @@ Break down the workload. Where are the dependencies in the program? How much par
 > If your project involved many iterations of optimization, please describe this process as well. What did you try that did not work? How did you arrive at your solution? The notes you've been writing throughout your project should be helpful here. Convince us you worked hard to arrive at a good solution.
 > If you started with an existing piece of code, please mention it (and where it came from) here.
 
-### Bucketing
-
-TODO: Add description 
-
-Before Bucketing 
-<img width="536" alt="screen shot 2016-05-06 at 10 32 30 pm" src="https://cloud.githubusercontent.com/assets/5545640/15089798/78d98476-13da-11e6-901f-3e4a7173a271.png">
-
-After Bucketing
-
-<img width="546" alt="screen shot 2016-05-06 at 10 29 37 pm" src="https://cloud.githubusercontent.com/assets/5545640/15089789/1414a930-13da-11e6-9fe6-3b8f9029ea19.png">
-### Data Parallel 
-
-### Model Parallel 
-
-## RESULTS. 
 > How successful were you at achieving your goals? We expect results sections to differ from project to project, but we expect your evaluation to be very thorough (your project evaluation is a great way to demonstrate you understood topics from this course). Here are a few ideas:
 
 > If your project was optimizing an algorithm, please define how you measured performance. Is it wall-clock time? Speedup? An application specific rate? (e.g., moves per second, images/sec)
@@ -58,13 +43,54 @@ After Bucketing
 > Was your choice of machine target sound? (If you chose a GPU, would a CPU have been a better choice? Or vice versa.)
 
 
+### Bucketing
 
+TODO: Add description 
+
+Before Bucketing 
+
+<img width="536" alt="screen shot 2016-05-06 at 10 32 30 pm" src="https://cloud.githubusercontent.com/assets/5545640/15089798/78d98476-13da-11e6-901f-3e4a7173a271.png">
+
+After Bucketing
+
+<img width="546" alt="screen shot 2016-05-06 at 10 29 37 pm" src="https://cloud.githubusercontent.com/assets/5545640/15089789/1414a930-13da-11e6-9fe6-3b8f9029ea19.png">
+### Data Parallel 
+
+Speedup of Bucketing 
+
+
+
+TODO: Add description 
+
+<img width="673" alt="screen shot 2016-05-06 at 10 40 26 pm" src="https://cloud.githubusercontent.com/assets/5545640/15089841/9ddc1d28-13db-11e6-9639-c3eee3df85db.png">
+
+### Model Parallel 
+
+TODO: Add description 
+
+<img width="517" alt="screen shot 2016-05-06 at 10 13 16 pm" src="https://cloud.githubusercontent.com/assets/5545640/15089697/d6f4fca0-13d7-11e6-9331-7f94fcc7b4c6.png">
+
+Speedup of Model Parallel. Batch size = 20, Bucket = [8, 16, 24, 32, 60]
+
+<img width="564" alt="screen shot 2016-05-06 at 8 19 33 pm" src="https://cloud.githubusercontent.com/assets/5545640/15088909/e9c70d92-13c7-11e6-830e-1192709f4783.png">
+
+
+
+
+## APPENDIX
 
 Speedup of Model Parallel and Data Parallel 
 DP [10-60], 32, 8 layer, 400 200
 <img width="546" alt="screen shot 2016-05-06 at 8 24 25 pm" src="https://cloud.githubusercontent.com/assets/5545640/15088982/9b412454-13c8-11e6-928e-a37e93a2b888.png">
 
 
+Convergence of Model Parallel and Data Parallel 
+
+<img width="578" alt="screen shot 2016-05-06 at 7 54 26 pm" src="https://cloud.githubusercontent.com/assets/5545640/15088632/61bf1c26-13c4-11e6-8613-5d4635c77e56.png">
+
+Data Parallel vs. Batch Size
+
+<img width="530" alt="screen shot 2016-05-06 at 8 46 45 pm" src="https://cloud.githubusercontent.com/assets/5545640/15089163/ba2efb72-13cb-11e6-82b6-69e437d6dc3a.png">
 
 
 ## REFERENCES. 
@@ -74,4 +100,3 @@ https://www.tensorflow.org/versions/r0.8/tutorials/seq2seq/index.html#bucketing-
 
 ## LIST OF WORK BY EACH STUDENT. 
 If your project is a team project, please list the work performed by each partner. If you do not feel comfortable placing this information on a public web page, you may email the course staff this information directly. Alternatively, you can simply state: "equal work was performed by both project members."
-
